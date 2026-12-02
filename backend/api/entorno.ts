@@ -18,11 +18,20 @@ export function cargarEntorno(archivo = '.env'): boolean {
 }
 
 export interface EntornoIa {
-  /** 'mock' no usa red; 'live' llama a `RUMBO_IA_API_URL` con `RUMBO_IA_API_KEY`. */
+  /** 'mock' no usa red; 'live' usa Google ADK o un proveedor compatible con OpenAI. */
   modo: 'mock' | 'live';
+  /** 'adk' = agente de Google en el proceso; 'openai' = endpoint OpenAI-compatible. */
+  proveedor: 'adk' | 'openai';
+  /** Solo se usa con `proveedor=openai`. */
   url: string | null;
   clave: string | null;
   modelo: string;
+}
+
+function leerProveedor(env: NodeJS.ProcessEnv): 'adk' | 'openai' {
+  const valor = env.RUMBO_IA_PROVIDER?.trim().toLowerCase();
+  if (valor === 'openai' || valor === 'openai-compatible') return 'openai';
+  return 'adk';
 }
 
 function limpiarUrl(valor: string | undefined): string | null {
@@ -35,15 +44,17 @@ export function leerEntornoIa(env: NodeJS.ProcessEnv = process.env): EntornoIa {
   const modo = env.RUMBO_IA_MODE?.trim().toLowerCase() === 'live' ? 'live' : 'mock';
   return {
     modo,
+    proveedor: leerProveedor(env),
     url: limpiarUrl(env.RUMBO_IA_API_URL),
     clave: env.RUMBO_IA_API_KEY?.trim() || null,
-    modelo: env.RUMBO_IA_MODEL?.trim() || 'gpt-4o-mini',
+    modelo: env.RUMBO_IA_MODEL?.trim() || 'gemini-2.5-flash',
   };
 }
 
 /** Indica si hay un proveedor real completo; si falta algo, se usa la plantilla. */
 export function iaEnVivoLista(entorno: EntornoIa): boolean {
-  return entorno.modo === 'live' && Boolean(entorno.url && entorno.clave);
+  if (entorno.modo !== 'live' || !entorno.clave) return false;
+  return entorno.proveedor === 'adk' || Boolean(entorno.url);
 }
 
 export function leerPuerto(env: NodeJS.ProcessEnv = process.env): number {
@@ -51,24 +62,9 @@ export function leerPuerto(env: NodeJS.ProcessEnv = process.env): number {
   return Number.isInteger(valor) && valor > 0 && valor < 65536 ? valor : 3001;
 }
 
-export interface EntornoAdk {
-  url: string;
-  agente: string;
-  clave: string;
-}
-
-/** Variables del servidor de agentes de Google ADK (ver `docs/ADK.md`). */
-export function leerEntornoAdk(env: NodeJS.ProcessEnv = process.env): EntornoAdk | null {
-  const url = limpiarUrl(env.RUMBO_ADK_URL);
-  const agente = env.RUMBO_ADK_AGENT?.trim();
-  const clave = env.RUMBO_ADK_API_KEY?.trim();
-  if (!url || !agente || !clave) return null;
-  return { url, agente, clave };
-}
-
 /** Resumen seguro para el log de arranque (sin llaves ni URLs completas). */
 export function resumenEntornoIa(entorno: EntornoIa): string {
-  if (iaEnVivoLista(entorno)) return `live · ${entorno.modelo}`;
+  if (iaEnVivoLista(entorno)) return `${entorno.proveedor} · ${entorno.modelo}`;
   if (entorno.modo === 'live') return 'live sin configuración completa → mock';
   return 'mock';
 }

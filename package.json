@@ -9,10 +9,12 @@
     "test": "node --test tests/rumbo/*.test.ts",
     "simulate": "node scripts/simulate.ts",
     "api": "node backend/api/servidor.ts",
+    "ia:check": "node scripts/probar-ia-live.ts",
     "lint": "oxlint",
     "preview": "vite preview"
   },
   "dependencies": {
+    "@google/adk": "^2.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "zod": "^4.6.7"

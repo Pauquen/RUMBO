@@ -18,7 +18,19 @@ npm run dev
 npm run api            # API en http://localhost:3001 (lee .env)
 ```
 
-En `.env` se configura el proveedor de la Carta IA (`RUMBO_IA_MODE`, `RUMBO_IA_API_URL`, `RUMBO_IA_API_KEY`, `RUMBO_IA_MODEL`), el puerto de la API (`RUMBO_API_PORT`) y la URL del cliente (`VITE_RUMBO_API_URL`). Si falta configuración, el juego sigue funcionando con la plantilla local. `.env` está en `.gitignore`; el archivo de ejemplo es `.env.example`.
+En `.env` se configura el proveedor de la Carta IA (`RUMBO_IA_MODE`, `RUMBO_IA_PROVIDER`, `RUMBO_IA_API_KEY`, `RUMBO_IA_MODEL`), el puerto de la API (`RUMBO_API_PORT`) y la URL del cliente (`VITE_RUMBO_API_URL`). Si falta configuración, el juego sigue funcionando con la plantilla local. `.env` está en `.gitignore`; el archivo de ejemplo es `.env.example`.
+
+### Probar la Carta IA con Google ADK
+
+La Carta IA corre como agente de **Google ADK** dentro de la API, con el modelo de Gemini y una herramienta que lee el CSV del catálogo (`src/data/manantial-carreras.csv`). El agente conoce la mano, las rondas y las tres rutas finales, pero no puntúa ni decide por el estudiante.
+
+1. En `.env`: `RUMBO_IA_MODE=live`, `RUMBO_IA_PROVIDER=adk`, `RUMBO_IA_API_KEY` (llave de [Google AI Studio](https://aistudio.google.com/apikey)) y `RUMBO_IA_MODEL` (por ejemplo `gemini-3.5-flash-lite`).
+2. Reinicia `npm run api`: el `.env` se lee **solo al arrancar**, no hay recarga en caliente. El log debe decir `IA=adk · <modelo>`.
+3. Con la API corriendo, `npm run ia:check` verifica el agente y prueba consejo, chat de partida, evaluación de presiones y chat del informe; avisa si alguna respuesta sigue saliendo de la plantilla local.
+
+También se puede usar otro proveedor compatible con `chat/completions` con `RUMBO_IA_PROVIDER=openai` y `RUMBO_IA_API_URL` (OpenAI, OpenRouter, Groq, etc.). Sin `.env` o si el proveedor falla, todo cae a la plantilla determinista.
+
+La llave vive solo en el servidor: nunca la pongas en variables `VITE_*`, que terminan en el navegador.
 
 ## Verificación
 

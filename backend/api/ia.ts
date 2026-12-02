@@ -16,6 +16,8 @@ import { calcularDesglose } from '../../src/lib/engine/score.ts';
 import { RUMBO_CONFIG } from '../../src/lib/rumbo/rumbo.config.ts';
 import type { EntornoIa } from './entorno.ts';
 import { iaEnVivoLista } from './entorno.ts';
+import { configAdk, consultarAgente } from './adk.ts';
+import type { OpcionesLlm } from './llm.ts';
 import { consultarLlm } from './llm.ts';
 
 export type ConsejoIA = z.infer<typeof consejoSchema>;
@@ -23,8 +25,9 @@ export type RespuestaIA = z.infer<typeof respuestaChatSchema>;
 
 /**
  * Costura de la Carta IA. El modo mock es determinista y funciona sin red;
- * el modo `live` usa un proveedor compatible con OpenAI configurado en `.env`
- * (`RUMBO_IA_*`) y cae al mock ante cualquier fallo.
+ * el modo `live` usa Google ADK (`RUMBO_IA_PROVIDER=adk`, por defecto) o un
+ * endpoint compatible con OpenAI, siempre desde `.env` del servidor, y cae al
+ * mock ante cualquier fallo.
  */
 export interface ProveedorIA {
   /** `indice` va de 0 a 4: cada ronda tiene cinco consejos distintos. */
@@ -424,13 +427,18 @@ function contextoPartida(partida: PartidaRumbo, carreras: Carrera[]): Record<str
 export function crearProveedorIA(entorno: EntornoIa): ProveedorIA {
   if (!iaEnVivoLista(entorno)) return proveedorIAMock;
   const base = proveedorIAMock;
+  const adk = entorno.proveedor === 'adk' ? configAdk(entorno) : null;
+
+  /** El transporte cambia; los prompts y la validación son los mismos. */
+  const consultar = (opciones: OpcionesLlm): Promise<string | null> =>
+    adk ? consultarAgente(adk, opciones) : consultarLlm(entorno, opciones);
 
   return {
     async consejo(partida, carreras, indice = 0) {
       const plantilla = await base.consejo(partida, carreras, indice);
-      const texto = await consultarLlm(entorno, {
+      const texto = await consultar({
         sistema: SISTEMA_ORIENTADOR,
-        usuario: `Contexto de la partida:\n${JSON.stringify(contextoPartida(partida, carreras))}\n\nPide un consejo corto para la Ronda ${partida.ronda}.`,
+        usuario: `Contexto de la partida:\n${JSON.stringify(contextoPartida(partida, carreras))}\n\nPide un consejo corto para la Ronda ${partida.ronda}, mirando la mano y el último resultado.`,
       });
       if (!texto) return plantilla;
       return consejoSchema.parse({ ...plantilla, texto: recortar(texto, 700) });
@@ -438,7 +446,7 @@ export function crearProveedorIA(entorno: EntornoIa): ProveedorIA {
 
     async responder(partida, mensaje, carreras) {
       const plantilla = await base.responder(partida, mensaje, carreras);
-      const texto = await consultarLlm(entorno, {
+      const texto = await consultar({
         sistema: SISTEMA_ORIENTADOR,
         usuario: `Contexto de la partida:\n${JSON.stringify(contextoPartida(partida, carreras))}\n\nMensaje del estudiante: ${mensaje}`,
       });
@@ -451,7 +459,7 @@ export function crearProveedorIA(entorno: EntornoIa): ProveedorIA {
 
     async evaluarPresiones(partida, carreras) {
       const plantilla = await base.evaluarPresiones(partida, carreras);
-      const texto = await consultarLlm(entorno, {
+      const texto = await consultar({
         sistema: `${SISTEMA_ORIENTADOR}
 Cuando se te pide una evaluación, devuelve SOLO un JSON válido con esta forma exacta:
 {"puntajeAutonomia": 0-100, "nivelPresion": "baja"|"media"|"alta", "lectura": "2 frases", "recomendaciones": ["máximo 4 acciones concretas"]}
@@ -478,10 +486,10 @@ El puntaje mide autonomía: 100 = sin presiones confirmadas. No uses el puntaje 
 
     async responderInforme(partida, mensaje, carreras) {
       const plantilla = await base.responderInforme(partida, mensaje, carreras);
-      const texto = await consultarLlm(entorno, {
+      const texto = await consultar({
         sistema: `${SISTEMA_ORIENTADOR}
-Estás en el informe final. Conoces las tres rutas, los resultados de las rondas y la evaluación de presiones.
-Ayuda al estudiante a entender lo que obtuvo y cómo conversarlo; no prometas becas ni resultados.`,
+Estás en el informe final. Conoces las tres rutas, los resultados de las rondas y la evaluación de presiones: habla de la decisión final del estudiante, de por qué esas rutas le encajan y de cómo conversarlo con su familia.
+Ayuda al estudiante a entender lo que obtuvo; no prometas becas ni resultados.`,
         usuario: `Contexto del informe:\n${JSON.stringify(contextoPartida(partida, carreras))}\n\nPregunta del estudiante: ${mensaje}`,
       });
       if (!texto) return plantilla;

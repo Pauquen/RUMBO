@@ -12,9 +12,9 @@ cp .env.example .env   # opcional: sin .env todo corre en modo mock
 npm run api            # http://localhost:3001, RUMBO_API_PORT configurable
 ```
 
-La API carga `.env` al arrancar (`backend/api/entorno.ts`). Las variables de la Carta IA son `RUMBO_IA_MODE` (`mock` o `live`), `RUMBO_IA_API_URL`, `RUMBO_IA_API_KEY` y `RUMBO_IA_MODEL`; con `RUMBO_IA_MODE=live` y URL y llave completas, el backend llama a tu proveedor compatible con OpenAI y, si falla o expira, responde con la plantilla determinista. Sin red ni llave, el juego funciona igual en modo `mock`.
+La API carga `.env` al arrancar (`backend/api/entorno.ts`). Las variables de la Carta IA son `RUMBO_IA_MODE` (`mock` o `live`), `RUMBO_IA_PROVIDER` (`adk` o `openai`), `RUMBO_IA_API_KEY` y `RUMBO_IA_MODEL`; con `RUMBO_IA_MODE=live` y llave, el backend usa Google ADK y, si falla o expira, responde con la plantilla determinista. Sin red ni llave, el juego funciona igual en modo `mock`.
 
-Nunca pongas llaves en variables `VITE_*`: terminan en el navegador. El cliente solo lee `VITE_RUMBO_API_URL` (vacía usa el proxy de Vite). El contrato de ADK, sus variables (`RUMBO_ADK_*`), las pruebas en local y el despliegue están en `backend/api/adk.ts` y `docs/ADK.md`.
+Nunca pongas llaves en variables `VITE_*`: terminan en el navegador. El cliente solo lee `VITE_RUMBO_API_URL` (vacía usa el proxy de Vite). El agente de Google ADK, la herramienta que lee el CSV del catálogo, las pruebas en local y el despliegue están en `backend/api/adk.ts` y `docs/ADK.md`.
 
 ## Convenciones
 

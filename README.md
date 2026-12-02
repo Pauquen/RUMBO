@@ -32,6 +32,10 @@ También se puede usar otro proveedor compatible con `chat/completions` con `RUM
 
 La llave vive solo en el servidor: nunca la pongas en variables `VITE_*`, que terminan en el navegador.
 
+## Despliegue
+
+La API sirve también el build de Vite, así que Rumbo es un solo servicio: `docker build -t rumbo .` y la llave como variable de entorno. Hay blueprint de Render (`render.yaml`) y el paso a paso en `docs/DESPLIEGUE.md`.
+
 ## Verificación
 
 ```bash

@@ -1,7 +1,8 @@
 import { chromium } from 'playwright-core';
 
-const API = 'http://localhost:3001';
-const BASE = 'http://localhost:5173/';
+/** Por defecto, Vite en 5173 con la API en 3001. El build de producción sirve ambos en el mismo origen. */
+const API = (process.env.RUMBO_API ?? 'http://localhost:3001').replace(/\/+$/, '');
+const BASE = `${(process.env.RUMBO_WEB ?? 'http://localhost:5173').replace(/\/+$/, '')}/`;
 const fallos = [];
 
 function comprobar(nombre, condicion, detalle = '') {

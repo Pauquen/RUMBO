@@ -1,0 +1,20 @@
+# Blueprint de Render: un solo servicio (estáticos + API + agente ADK).
+# Render inyecta PORT; la API lo respeta (ver `leerPuerto`).
+services:
+  - type: web
+    name: rumbo
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: RUMBO_IA_MODE
+        value: live
+      - key: RUMBO_IA_PROVIDER
+        value: adk
+      - key: RUMBO_IA_MODEL
+        value: gemini-3.5-flash-lite
+      # Se pega en el panel de Render; nunca se sube al repo.
+      - key: RUMBO_IA_API_KEY
+        sync: false

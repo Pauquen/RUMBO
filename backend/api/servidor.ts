@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { crearServidorEstaticos } from './estaticos.ts';
 import { crearServidorHttp } from './servidor-http.ts';
 import { cargarDatosRumbo } from '../datos.ts';
 import { crearServicioRumbo } from './servicio.ts';
@@ -19,9 +21,12 @@ const servicio = crearServicioRumbo({
 // El agente de Google se calienta en paralelo: no bloquea el arranque.
 void precalentarAgente(entornoIA);
 
-crearServidorHttp(servicio).listen(puerto, () => {
+// En producción `dist/` viaja con la API; en local sin build no se sirve nada.
+const estaticos = existsSync('dist/index.html') ? crearServidorEstaticos('dist') : undefined;
+
+crearServidorHttp(servicio, { estaticos }).listen(puerto, () => {
   const origen = archivoCargado ? '.env' : 'entorno del proceso';
   console.log(
-    `API Rumbo escuchando en http://localhost:${puerto} (IA=${resumenEntornoIa(entornoIA)} · ${origen}).`,
+    `API Rumbo escuchando en http://localhost:${puerto} (IA=${resumenEntornoIa(entornoIA)} · ${origen}${estaticos ? ' · web=dist' : ''}).`,
   );
 });

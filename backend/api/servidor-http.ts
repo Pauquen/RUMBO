@@ -1,5 +1,5 @@
 import { createServer } from 'node:http';
-import type { Server, ServerResponse } from 'node:http';
+import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import type { RespuestaApi, ServicioRumbo } from './servicio.ts';
 
 const LIMITE_BYTES = 64 * 1024;
@@ -12,11 +12,20 @@ function responder(respuestaHttp: ServerResponse, respuesta: RespuestaApi): void
   respuestaHttp.end(JSON.stringify(respuesta.cuerpo));
 }
 
+export interface OpcionesServidorHttp {
+  /** Devuelve `true` si ya respondió un archivo de `dist/` (deploy único). */
+  estaticos?: (peticion: IncomingMessage, respuesta: ServerResponse, ruta: string) => boolean;
+}
+
 /** Adaptador HTTP delgado: toda la lógica sigue en `crearServicioRumbo`. */
-export function crearServidorHttp(servicio: ServicioRumbo): Server {
+export function crearServidorHttp(
+  servicio: ServicioRumbo,
+  opciones: OpcionesServidorHttp = {},
+): Server {
   return createServer(async (peticion, respuesta) => {
     try {
       const url = new URL(peticion.url ?? '/', `http://${peticion.headers.host ?? 'localhost'}`);
+      if (opciones.estaticos?.(peticion, respuesta, url.pathname)) return;
       const partes: Buffer[] = [];
       let tamano = 0;
       let excedido = false;

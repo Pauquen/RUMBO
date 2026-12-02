@@ -1,0 +1,15 @@
+.git
+.env
+.env.*
+!.env.example
+node_modules
+dist
+dist-ssr
+logs
+*.log
+tests
+scripts
+docs
+.playwright-mcp
+.tmp-*
+.ultron

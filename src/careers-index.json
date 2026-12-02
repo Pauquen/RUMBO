@@ -1,0 +1,322 @@
+[
+  {
+    "id": "C01",
+    "nombre": "Ingeniería de Sistemas",
+    "tipo": "Carrera universitaria",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C01.svg"
+  },
+  {
+    "id": "C02",
+    "nombre": "Ciencia de Datos",
+    "tipo": "Carrera universitaria",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C02.svg"
+  },
+  {
+    "id": "C03",
+    "nombre": "Ingeniería de Software",
+    "tipo": "Carrera universitaria",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C03.svg"
+  },
+  {
+    "id": "C04",
+    "nombre": "Ciberseguridad",
+    "tipo": "Carrera universitaria",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C04.svg"
+  },
+  {
+    "id": "C05",
+    "nombre": "Ingeniería Electrónica",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C05.svg"
+  },
+  {
+    "id": "C06",
+    "nombre": "Ingeniería Industrial",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C06.svg"
+  },
+  {
+    "id": "C07",
+    "nombre": "Ingeniería Civil",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C07.svg"
+  },
+  {
+    "id": "C08",
+    "nombre": "Ingeniería Mecánica",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C08.svg"
+  },
+  {
+    "id": "C09",
+    "nombre": "Ingeniería Ambiental",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C09.svg"
+  },
+  {
+    "id": "C10",
+    "nombre": "Ingeniería de Minas",
+    "tipo": "Carrera universitaria",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C10.svg"
+  },
+  {
+    "id": "C11",
+    "nombre": "Medicina Humana",
+    "tipo": "Carrera universitaria",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C11.svg"
+  },
+  {
+    "id": "C12",
+    "nombre": "Enfermería",
+    "tipo": "Carrera universitaria",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C12.svg"
+  },
+  {
+    "id": "C13",
+    "nombre": "Psicología",
+    "tipo": "Carrera universitaria",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C13.svg"
+  },
+  {
+    "id": "C14",
+    "nombre": "Odontología",
+    "tipo": "Carrera universitaria",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C14.svg"
+  },
+  {
+    "id": "C15",
+    "nombre": "Nutrición y Dietética",
+    "tipo": "Carrera universitaria",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C15.svg"
+  },
+  {
+    "id": "C16",
+    "nombre": "Administración",
+    "tipo": "Carrera universitaria",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C16.svg"
+  },
+  {
+    "id": "C17",
+    "nombre": "Contabilidad",
+    "tipo": "Carrera universitaria",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C17.svg"
+  },
+  {
+    "id": "C18",
+    "nombre": "Economía",
+    "tipo": "Carrera universitaria",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C18.svg"
+  },
+  {
+    "id": "C19",
+    "nombre": "Marketing",
+    "tipo": "Carrera universitaria",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C19.svg"
+  },
+  {
+    "id": "C20",
+    "nombre": "Negocios Internacionales",
+    "tipo": "Carrera universitaria",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C20.svg"
+  },
+  {
+    "id": "C21",
+    "nombre": "Derecho",
+    "tipo": "Carrera universitaria",
+    "area_visual": "sociales",
+    "color": "#8C6BD1",
+    "asset": "assets/cards/C21.svg"
+  },
+  {
+    "id": "C22",
+    "nombre": "Ciencias de la Comunicación",
+    "tipo": "Carrera universitaria",
+    "area_visual": "sociales",
+    "color": "#8C6BD1",
+    "asset": "assets/cards/C22.svg"
+  },
+  {
+    "id": "C23",
+    "nombre": "Educación",
+    "tipo": "Carrera universitaria",
+    "area_visual": "sociales",
+    "color": "#8C6BD1",
+    "asset": "assets/cards/C23.svg"
+  },
+  {
+    "id": "C24",
+    "nombre": "Trabajo Social",
+    "tipo": "Carrera universitaria",
+    "area_visual": "sociales",
+    "color": "#8C6BD1",
+    "asset": "assets/cards/C24.svg"
+  },
+  {
+    "id": "C25",
+    "nombre": "Arquitectura",
+    "tipo": "Carrera universitaria",
+    "area_visual": "diseno",
+    "color": "#E26FA3",
+    "asset": "assets/cards/C25.svg"
+  },
+  {
+    "id": "C26",
+    "nombre": "Diseño Gráfico",
+    "tipo": "Carrera universitaria",
+    "area_visual": "diseno",
+    "color": "#E26FA3",
+    "asset": "assets/cards/C26.svg"
+  },
+  {
+    "id": "C27",
+    "nombre": "Desarrollo de Software",
+    "tipo": "Carrera técnica",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C27.svg"
+  },
+  {
+    "id": "C28",
+    "nombre": "Redes y Computación en la Nube",
+    "tipo": "Carrera técnica",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C28.svg"
+  },
+  {
+    "id": "C29",
+    "nombre": "Soporte de Tecnologías de la Información",
+    "tipo": "Carrera técnica",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C29.svg"
+  },
+  {
+    "id": "C30",
+    "nombre": "Diseño y Desarrollo Web",
+    "tipo": "Carrera técnica",
+    "area_visual": "tecnologia",
+    "color": "#1FA8C9",
+    "asset": "assets/cards/C30.svg"
+  },
+  {
+    "id": "C31",
+    "nombre": "Electrónica y Automatización Industrial",
+    "tipo": "Carrera técnica",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C31.svg"
+  },
+  {
+    "id": "C32",
+    "nombre": "Mecatrónica Automotriz",
+    "tipo": "Carrera técnica",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C32.svg"
+  },
+  {
+    "id": "C33",
+    "nombre": "Electricidad Industrial",
+    "tipo": "Carrera técnica",
+    "area_visual": "ingenieria",
+    "color": "#E8A33D",
+    "asset": "assets/cards/C33.svg"
+  },
+  {
+    "id": "C34",
+    "nombre": "Enfermería Técnica",
+    "tipo": "Carrera técnica",
+    "area_visual": "salud",
+    "color": "#E2625B",
+    "asset": "assets/cards/C34.svg"
+  },
+  {
+    "id": "C35",
+    "nombre": "Gastronomía",
+    "tipo": "Carrera técnica",
+    "area_visual": "servicios",
+    "color": "#D9803F",
+    "asset": "assets/cards/C35.svg"
+  },
+  {
+    "id": "C36",
+    "nombre": "Administración de Empresas (técnica)",
+    "tipo": "Carrera técnica",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C36.svg"
+  },
+  {
+    "id": "C37",
+    "nombre": "Contabilidad (técnica)",
+    "tipo": "Carrera técnica",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C37.svg"
+  },
+  {
+    "id": "C38",
+    "nombre": "Logística y Operaciones",
+    "tipo": "Carrera técnica",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C38.svg"
+  },
+  {
+    "id": "C39",
+    "nombre": "Marketing Digital y Publicidad",
+    "tipo": "Carrera técnica",
+    "area_visual": "negocios",
+    "color": "#4E9F6B",
+    "asset": "assets/cards/C39.svg"
+  },
+  {
+    "id": "C40",
+    "nombre": "Turismo y Hotelería",
+    "tipo": "Carrera técnica",
+    "area_visual": "servicios",
+    "color": "#D9803F",
+    "asset": "assets/cards/C40.svg"
+  }
+]

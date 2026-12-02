@@ -1,0 +1,40 @@
+:root {
+  /* Marca */
+  --mn-ink: #0b2b3a;
+  --mn-deep: #0e3f55;
+  --mn-aqua: #1fa8c9;
+  --mn-aqua-soft: #cdeff7;
+  --mn-paper: #fff8ec;
+  --mn-bg: #f3ebdd;
+  --mn-amber: #e8a33d;
+
+  /* Semánticos */
+  --ok: #2e9e5b;
+  --ok-soft: #d8f1e2;
+  --warn: #e8a33d;
+  --warn-soft: #fcebcb;
+  --bad: #d64b45;
+  --bad-soft: #f9d9d6;
+  --muted: #5c7380;
+
+  /* Áreas */
+  --area-tecnologia: #1fa8c9;
+  --area-ingenieria: #e8a33d;
+  --area-salud: #e2625b;
+  --area-negocios: #4e9f6b;
+  --area-sociales: #8c6bd1;
+  --area-diseno: #e26fa3;
+  --area-servicios: #d9803f;
+
+  /* Forma */
+  --radio-carta: 22px;
+  --radio-chip: 999px;
+  --radio-boton: 14px;
+  --radio-panel: 18px;
+  --sombra-carta: 0 6px 0 rgba(11, 43, 58, 0.9), 0 14px 24px rgba(11, 43, 58, 0.18);
+  --sombra-panel: 0 8px 24px rgba(11, 43, 58, 0.12);
+  --ancho-app: 430px;
+  --barra-alto: 62px;
+
+  color-scheme: light;
+}

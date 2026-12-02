@@ -21,6 +21,26 @@ dist-ssr
 .playwright-mcp/
 .tmp-*
 
+# Documentos de trabajo y rastros de herramientas de IA (no se suben)
+.ultron/
+.freebuff
+.claude/
+.cursor/
+.codex/
+.windsurf/
+.opencode/
+.aider*
+/PROMPT_MAESTRO.md
+/PROMPT_MAESTRO_RUMBO_v2.md
+/PROMPT_RUMBO_DINAMICA.md
+/cambios-sugerencia.md
+/sugerencia-freebuff.md
+/DESIGN.md
+/2026-12-01-rumbo-dinamica.md
+
+# Copia local no usada: el catálogo canónico vive en src/data/
+/backend/api/manantial-carreras.csv
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

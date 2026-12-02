@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 120" width="96" height="120" role="img" aria-label="Comodín IA">
+  <rect x="3" y="3" width="90" height="114" rx="14" fill="#0e3f55" stroke="#1fa8c9" stroke-width="3"/>
+  <rect x="12" y="12" width="72" height="96" rx="9" fill="#cdeff7"/>
+  <path d="M30 82c0-13 8-20 18-20s18 7 18 20" fill="none" stroke="#0e3f55" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="48" cy="48" r="13" fill="#1fa8c9"/>
+  <circle cx="43" cy="46" r="2.4" fill="#0b2b3a"/>
+  <circle cx="53" cy="46" r="2.4" fill="#0b2b3a"/>
+  <path d="M43 53c3 2.6 7 2.6 10 0" fill="none" stroke="#0b2b3a" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M68 26l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#e8a33d"/>
+  <text x="48" y="104" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="11" letter-spacing="1.5" fill="#0e3f55">COMODÍN IA</text>
+</svg>

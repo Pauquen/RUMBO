@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" width="240" height="64" role="img" aria-label="Rumbo">
+  <path d="M30 10c-10 14-16 22-16 30a16 16 0 0 0 32 0c0-8-6-16-16-30z" fill="#1fa8c9"/>
+  <path d="M23 42c4 4 10 4 14 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M40 12c10 6 16 16 22 26" stroke="#e8a33d" stroke-width="3" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/>
+  <circle cx="62" cy="38" r="4" fill="#e8a33d"/>
+  <text x="74" y="44" font-family="Fraunces,Georgia,serif" font-weight="800" font-size="32" fill="#0b2b3a">Rumbo</text>
+</svg>

@@ -192,6 +192,10 @@ export function CartaIA({
           </div>
         </div>
 
+        <p className="rumbo-ia__pista-arrastre">
+          Arrastra la cabecera para moverme, o minimízame para seguir jugando.
+        </p>
+
         <section className="rumbo-ia__analisis" aria-label="Análisis de tu partida">
           <p className="sobrelinea">Lo que veo en tu partida</p>
           <ul>

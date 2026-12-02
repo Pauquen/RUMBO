@@ -2188,6 +2188,17 @@
   font-size: 20px;
 }
 
+.sheet__cabecera-acciones {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 0 auto;
+}
+
+.sheet__minimizar {
+  display: none;
+}
+
 .sheet__cuerpo {
   padding: 12px 16px 18px;
   overflow-y: auto;
@@ -2211,11 +2222,13 @@
   }
 }
 
-/* Panel lateral: la Carta IA acompaña al juego en escritorio. */
+/*
+ * Panel lateral de la Carta IA en escritorio: flota sobre la mesa, se arrastra
+ * desde la cabecera y nunca bloquea la página (la partida sigue viva).
+ */
 @media (min-width: 1000px) {
   .sheet-overlay--lateral {
-    justify-content: flex-end;
-    align-items: stretch;
+    display: block;
     padding: 0;
     background: transparent;
     pointer-events: none;
@@ -2223,18 +2236,59 @@
   }
 
   .sheet--lateral {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    width: min(400px, 42vw);
+    max-width: 400px;
+    height: auto;
+    max-height: min(78dvh, 720px);
     pointer-events: auto;
-    width: 380px;
-    max-width: 380px;
-    height: 100dvh;
-    max-height: 100dvh;
-    border-radius: 0;
-    box-shadow: -18px 0 50px rgba(11, 43, 58, 0.22);
+    border-radius: 18px;
+    box-shadow: 0 22px 60px rgba(11, 43, 58, 0.32);
     animation: entrarLateral 240ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
   }
 
-  body.rumbo-chat-abierto {
-    padding-right: 380px;
+  .sheet--lateral .sheet__asa {
+    display: none;
+  }
+
+  .sheet--lateral .sheet__cuerpo {
+    min-height: 0;
+  }
+
+  .sheet--lateral .sheet__cabecera {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    border-radius: 18px 18px 0 0;
+  }
+
+  .sheet--lateral.sheet--arrastrando {
+    animation: none;
+    box-shadow: 0 28px 70px rgba(11, 43, 58, 0.38);
+  }
+
+  .sheet--lateral.sheet--arrastrando .sheet__cabecera {
+    cursor: grabbing;
+  }
+
+  .sheet--lateral.sheet--colapsada {
+    max-height: none;
+  }
+
+  .sheet--lateral.sheet--colapsada .sheet__cuerpo {
+    display: none;
+  }
+
+  .sheet--lateral.sheet--colapsada .sheet__cabecera {
+    border-bottom: 0;
+    border-radius: 18px;
+  }
+
+  .sheet__minimizar {
+    display: grid;
+    place-items: center;
   }
 }
 

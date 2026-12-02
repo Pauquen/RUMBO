@@ -179,7 +179,8 @@ export function ReporteRumbo({
         </p>
       )}
 
-      <section className="rumbo-reporte__bloque rumbo-reporte__bloque--finales">
+      <div className="rumbo-reporte__cuerpo">
+        <section className="rumbo-reporte__bloque rumbo-reporte__bloque--finales">
         <div className="rumbo-reporte__bloque-cabecera">
           <div>
             <p className="sobrelinea">Selección del informe</p>
@@ -307,7 +308,7 @@ export function ReporteRumbo({
         )}
       </section>
 
-      <section className="rumbo-reporte__bloque rumbo-reporte__bloque--presiones">
+        <section className="rumbo-reporte__bloque rumbo-reporte__bloque--presiones">
         <div className="rumbo-reporte__bloque-cabecera rumbo-reporte__bloque-cabecera--fila">
           <div>
             <p className="sobrelinea">Lectura de la IA</p>
@@ -348,23 +349,26 @@ export function ReporteRumbo({
             confirmar las señales que sientas y volver a este informe.
           </p>
         )}
-      </section>
+        </section>
 
-      <section className="rumbo-reporte__bloque rumbo-reporte__bloque--chat">
-        <div>
-          <p className="sobrelinea">Carta GUÍA</p>
-          <h2>Habla con la IA sobre tu informe</h2>
-        </div>
-        <p>
-          La IA ya conoce tus tres rutas, los resultados de las rondas y la lectura de presiones.
-          Pregúntale lo que quieras para entender lo que obtuviste y cómo conversarlo.
-        </p>
-        <ChatInforme
-          partida={partida}
-          carreras={carreras}
-          onEnviarChat={onEnviarChat}
-        />
-      </section>
+        <aside className="rumbo-reporte__asistente" aria-label="Asistencia de la IA">
+          <section className="rumbo-reporte__bloque rumbo-reporte__bloque--chat">
+            <div>
+              <p className="sobrelinea">Carta GUÍA</p>
+              <h2>Habla con la IA sobre tu informe</h2>
+            </div>
+            <p>
+              La IA ya conoce tus tres rutas, los resultados de las rondas y la lectura de presiones.
+              Pregúntale lo que quieras para entender lo que obtuviste y cómo conversarlo.
+            </p>
+            <ChatInforme
+              partida={partida}
+              carreras={carreras}
+              onEnviarChat={onEnviarChat}
+            />
+          </section>
+        </aside>
+      </div>
 
       {partida.senalesConfirmadas.length > 0 && (
         <section className="rumbo-reporte__bloque rumbo-reporte__bloque--conversacion">

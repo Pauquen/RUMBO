@@ -44,10 +44,6 @@ export function TableroRumbo({
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, [partida?.id, fase]);
 
-  useEffect(() => {
-    document.body.classList.toggle('rumbo-chat-abierto', iaAbierto);
-    return () => document.body.classList.remove('rumbo-chat-abierto');
-  }, [iaAbierto]);
   const esAjuste = fase.endsWith('_AJUSTE');
   const esFaseSoltar = fase.endsWith('_SOLTAR');
 
